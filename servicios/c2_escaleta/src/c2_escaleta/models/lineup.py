@@ -34,7 +34,7 @@ class Lineup(BaseModel):
     """ # noqa: E501
     event_id: StrictStr = Field(description="Identificador único del evento, asignado por este componente.")
     days: List[LineupDaysInner] = Field(description="Programación agrupada por día y, dentro de cada día, por escenario.")
-    __properties: ClassVar[List[str]] = ["event_id", "days"]
+    _properties: ClassVar[List[str]] = ["event_id", "days"]
 
     model_config = {
         "populate_by_name": True,
