@@ -42,7 +42,7 @@ class EventUpdate(BaseModel):
     services: Optional[List[StrictStr]] = Field(default=None, description="Servicios generales del evento (zonas de comida, camping…).")
     status: Optional[StrictStr] = Field(default=None, description="Único cambio de estado que admite esta operación: `draft` → `published`. El paso a `finished` lo hace la tarea diaria de C2 y no hay vuelta atrás (RN-C2-07).")
     price: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Precio de referencia «desde» que se muestra en el listado; el precio real es el de cada abono (C5).")
-    __properties: ClassVar[List[str]] = ["name", "date", "end_date", "location", "description", "image", "services", "status", "price"]
+    _properties: ClassVar[List[str]] = ["name", "date", "end_date", "location", "description", "image", "services", "status", "price"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
