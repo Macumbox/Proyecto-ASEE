@@ -34,7 +34,7 @@ class PaymentMethodCreate(BaseModel):
     type: StrictStr = Field(description="Tipo de método de pago.")
     provider_token: StrictStr = Field(description="Token de la pasarela de pago.")
     set_default: Optional[StrictBool] = Field(default=None, description="Si es true, pasa a ser el método de pago por defecto.")
-    __properties: ClassVar[List[str]] = ["type", "provider_token", "set_default"]
+    _properties: ClassVar[List[str]] = ["type", "provider_token", "set_default"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
