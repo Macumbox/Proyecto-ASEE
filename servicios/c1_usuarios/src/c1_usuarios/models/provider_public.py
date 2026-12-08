@@ -37,7 +37,7 @@ class ProviderPublic(BaseModel):
     service_type: Optional[ServiceType] = None
     service_description: Optional[StrictStr] = Field(default=None, description="Descripción del servicio que ofrece el proveedor (solo proveedores).")
     photo_url: Optional[StrictStr] = Field(default=None, description="URL pública de la foto de perfil.")
-    __properties: ClassVar[List[str]] = ["user_id", "name", "service_type", "service_description", "photo_url"]
+    _properties: ClassVar[List[str]] = ["user_id", "name", "service_type", "service_description", "photo_url"]
 
     model_config = {
         "populate_by_name": True,
