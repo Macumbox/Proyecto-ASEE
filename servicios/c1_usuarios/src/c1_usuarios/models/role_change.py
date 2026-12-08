@@ -33,7 +33,7 @@ class RoleChange(BaseModel):
     RoleChange
     """ # noqa: E501
     role: Role
-    __properties: ClassVar[List[str]] = ["role"]
+    _properties: ClassVar[List[str]] = ["role"]
 
     model_config = {
         "populate_by_name": True,
