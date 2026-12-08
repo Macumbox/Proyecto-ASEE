@@ -46,7 +46,7 @@ class Event(BaseModel):
     status: EventStatus
     price: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Precio de referencia «desde» que se muestra en el listado; el precio real es el de cada abono (C5).")
     version: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Versión del agregado; viaja como `aggregate_version` en EV-03, EV-15 y EV-17 (ADR-17).")
-    __properties: ClassVar[List[str]] = ["event_id", "name", "date", "end_date", "location", "description", "image", "services", "artists", "status", "price", "version"]
+    _properties: ClassVar[List[str]] = ["event_id", "name", "date", "end_date", "location", "description", "image", "services", "artists", "status", "price", "version"]
 
     model_config = {
         "populate_by_name": True,
