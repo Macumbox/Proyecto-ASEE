@@ -40,7 +40,7 @@ class PaymentMethod(BaseModel):
     exp_year: Optional[Annotated[int, Field(strict=True, ge=2024)]] = Field(default=None, description="Año de caducidad.")
     holder: Optional[StrictStr] = Field(default=None, description="Titular tal como aparece en la tarjeta.")
     is_default: StrictBool = Field(description="true si es el método de pago que se usa por defecto.")
-    __properties: ClassVar[List[str]] = ["payment_method_id", "type", "brand", "last4", "exp_month", "exp_year", "holder", "is_default"]
+    _properties: ClassVar[List[str]] = ["payment_method_id", "type", "brand", "last4", "exp_month", "exp_year", "holder", "is_default"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
