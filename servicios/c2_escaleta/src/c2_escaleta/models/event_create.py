@@ -41,7 +41,7 @@ class EventCreate(BaseModel):
     image: Optional[StrictStr] = Field(default=None, description="URL de la imagen que se muestra en la web.")
     services: Optional[List[StrictStr]] = Field(default=None, description="Servicios generales del evento (zonas de comida, camping…).")
     price: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Precio de referencia «desde» que se muestra en el listado; el precio real es el de cada abono (C5).")
-    __properties: ClassVar[List[str]] = ["name", "date", "end_date", "location", "description", "image", "services", "price"]
+    _properties: ClassVar[List[str]] = ["name", "date", "end_date", "location", "description", "image", "services", "price"]
 
     model_config = {
         "populate_by_name": True,
